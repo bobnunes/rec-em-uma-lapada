@@ -110,6 +110,24 @@ footer li{margin-bottom:4px}
 footer .assina{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;border-top:1px solid #33332f;padding-top:16px;font-size:14px}
 footer a{color:#fff}
 .hide{display:none!important}
+.cidade-btn{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter;color:#f5f5f2;background:#2a2a27;border:1px solid #3a3a36;border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+.cidade-btn:hover{border-color:#f5f5f2}
+.topd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+body.modal-on{overflow:hidden}
+.veu{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(18,18,17,.35);-webkit-backdrop-filter:blur(10px) saturate(.9);backdrop-filter:blur(10px) saturate(.9)}
+.veu[hidden]{display:none}
+.mcard{width:min(440px,100%);background:#fff;color:#121211;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mcard .stripes{height:14px}
+.mcard .mb{padding:22px 22px 20px}
+.mcard h2{font-size:clamp(24px,5vw,30px);margin:0 0 16px;color:#121211}
+.mcard input{display:block;width:100%;font:16px Inter;padding:12px 14px;border:1px solid #cfcfca;border-radius:12px;background:#fff;color:#121211;min-height:50px}
+.mcard input:focus-visible{outline:3px solid var(--rec);outline-offset:1px}
+.sug{list-style:none;margin:8px 0 0;padding:0;max-height:16.5em;overflow:auto}
+.sug li button{display:block;width:100%;text-align:left;font:500 15px Inter;color:#121211;background:none;border:0;border-radius:10px;padding:11px 12px;cursor:pointer;min-height:44px}
+.sug li button:hover,.sug li button[aria-selected=true]{background:#efefec}
+.mcard .ok-btn{width:100%;margin-top:12px;font:700 17px Archivo,sans-serif;padding:14px;border:0;border-radius:12px;background:var(--rec);color:#fff;cursor:pointer;min-height:52px}
+.mcard .ok-btn:disabled{background:#dcdcd7;color:#8a8a84;cursor:not-allowed}
+.mcard .x{float:right;margin:-6px -6px 0 0;width:40px;height:40px;border:0;background:none;font:400 26px Inter;color:#5d5d58;cursor:pointer;border-radius:10px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.result{position:static}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.escolha,.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:8px}.steps li{position:relative;padding:12px 14px 12px 56px}.steps li::before{position:absolute;left:14px;top:12px;margin:0}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.panel,.result{padding:16px}.seg.planos b{font-size:16px}.seg button small{font-size:12px}}
 </style>
@@ -120,7 +138,7 @@ footer a{color:#fff}
  <div class="wrap">
   <div class="top">
    <span class="rec"><i></i>Bob Nunes Fotografia e Audiovisual</span>
-   <span class="para" id="para"></span>
+   <span class="topd"><span class="para" id="para"></span><button type="button" class="cidade-btn hide" id="cidade-btn" data-act="cidade"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span id="cidade-nome"></span></button></span>
   </div>
   <div class="hero">
    <h1>Bob Nunes&nbsp;| REC em uma Lapada</h1>
@@ -157,7 +175,7 @@ footer a{color:#fff}
   <div class="grid3">
    <div class="card"><h3>Incluso em todos os planos</h3><ul><li>Briefing mensal online</li><li>Direção e teleprompter no dia</li><li>Câmera, luz e áudio profissionais</li><li>Edição, legendas e trilha</li><li>Vídeos verticais 9:16</li><li>Entrega no Google Drive</li></ul></div>
    <div class="card"><h3>Não incluso</h3><ul><li>Postagem e gestão do perfil</li><li>Tráfego pago</li><li>Atores, maquiagem e figurino</li><li>Espaços de terceiros</li><li>Motion design complexo</li><li>Arquivos brutos</li></ul></div>
-   <div class="card"><h3>Seu espaço ou estúdio</h3><p style="margin:0"><b>No seu espaço</b> mostra o ambiente real do seu negócio: showroom, clínica, loja, escritório. <b>No estúdio</b> você tem luz, som e cenário sob controle, ideal para vídeos falados. Gravação no seu espaço até 40 km de Mogi das Cruzes.</p></div>
+   <div class="card"><h3>Seu espaço ou estúdio</h3><p style="margin:0"><b>No seu espaço</b> mostra o ambiente real do seu negócio: showroom, clínica, loja, escritório. <b>No estúdio</b> você tem luz, som e cenário sob controle, ideal para vídeos falados.</p></div>
   </div>
  </section>
 
@@ -202,6 +220,19 @@ footer a{color:#fff}
  </div>
 </footer>
 
+<div class="veu" id="veu" hidden>
+ <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="stripes"></div>
+  <div class="mb">
+   <button type="button" class="x hide" id="m-x" data-act="fechar" aria-label="Fechar">×</button>
+   <h2 id="m-t">De qual cidade você é?</h2>
+   <input type="text" id="m-cidade" placeholder="Digite sua cidade" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="m-sug" aria-expanded="false" aria-label="Sua cidade">
+   <ul class="sug" id="m-sug" role="listbox"></ul>
+   <button type="button" class="ok-btn" id="m-ok" data-act="confirmar" disabled>Ver meus preços</button>
+  </div>
+ </div>
+</div>
+
 <script>
 {
 /* ============================================================
@@ -220,9 +251,13 @@ const CONFIG={
   {id:'6',nome:'6 meses',meses:6,desc:.15,bonus:1}
  ],
  edicao:{base:150,max:99,inc:['Corte, legendas e trilha','Correção de cor e limpeza de áudio'],
-  faixas:[{min:1,desc:0},{min:4,desc:10},{min:8,desc:15},{min:12,desc:20},{min:20,desc:25}]}
+  faixas:[{min:1,desc:0},{min:4,desc:10},{min:8,desc:15},{min:12,desc:20},{min:20,desc:25}]},
+ kmValor:4          // R$ por km de distância de Mogi das Cruzes, somado por mês na gravação no espaço do cliente
 };
 /* ============================================================ */
+
+/* km de estrada estimados a partir de Mogi das Cruzes (linha reta entre os centros × 1,28, calibrado em Arujá = 25 km) */
+const KM={"Adamantina":695,"Adolfo":561,"Aguaí":233,"Águas da Prata":237,"Águas de Lindóia":161,"Águas de Santa Bárbara":411,"Águas de São Pedro":258,"Agudos":397,"Alambari":224,"Alfredo Marcondes":723,"Altair":572,"Altinópolis":389,"Alto Alegre":593,"Alumínio":140,"Álvares Florence":672,"Álvares Machado":725,"Álvaro de Carvalho":508,"Alvinlândia":494,"Americana":188,"Américo Brasiliense":360,"Américo de Campos":657,"Amparo":139,"Analândia":278,"Andradina":782,"Angatuba":292,"Anhembi":276,"Anhumas":706,"Aparecida":157,"Aparecida d'Oeste":761,"Apiaí":374,"Araçariguama":115,"Araçatuba":651,"Araçoiaba da Serra":187,"Aramina":534,"Arandu":379,"Arapeí":259,"Araraquara":361,"Araras":229,"Arco-Íris":616,"Arealva":417,"Areias":237,"Areiópolis":348,"Ariranha":479,"Artur Nogueira":187,"Arujá":25,"Aspásia":769,"Assis":569,"Atibaia":75,"Auriflama":706,"Avaí":458,"Avanhandava":577,"Avaré":364,"Bady Bassitt":568,"Balbinos":478,"Bálsamo":600,"Bananal":272,"Barão de Antonina":442,"Barbosa":592,"Bariri":395,"Barra Bonita":345,"Barra do Chapéu":394,"Barra do Turvo":349,"Barretos":528,"Barrinha":423,"Barueri":91,"Bastos":641,"Batatais":418,"Bauru":418,"Bebedouro":476,"Bento de Abreu":690,"Bernardino de Campos":436,"Bertioga":47,"Bilac":641,"Birigui":634,"Biritiba-Mirim":20,"Boa Esperança do Sul":363,"Bocaina":365,"Bofete":278,"Boituva":198,"Bom Jesus dos Perdões":66,"Bom Sucesso de Itararé":402,"Borá":600,"Boracéia":390,"Borborema":467,"Borebi":390,"Botucatu":310,"Bragança Paulista":94,"Braúna":616,"Brejo Alegre":626,"Brodowski":411,"Brotas":310,"Buri":317,"Buritama":629,"Buritizal":516,"Cabrália Paulista":441,"Cabreúva":128,"Caçapava":87,"Cachoeira Paulista":196,"Caconde":291,"Cafelândia":513,"Caiabu":699,"Caieiras":76,"Caiuá":802,"Cajamar":94,"Cajati":306,"Cajobi":512,"Cajuru":353,"Campina do Monte Alegre":300,"Campinas":145,"Campo Limpo Paulista":91,"Campos do Jordão":138,"Campos Novos Paulista":517,"Cananéia":312,"Canas":189,"Cândido Mota":562,"Cândido Rodrigues":450,"Canitar":477,"Capão Bonito":291,"Capela do Alto":203,"Capivari":189,"Caraguatatuba":102,"Carapicuíba":86,"Cardoso":697,"Casa Branca":276,"Cássia dos Coqueiros":345,"Castilho":796,"Catanduva":502,"Catiguá":518,"Cedral":553,"Cerqueira César":397,"Cerquilho":211,"Cesário Lange":236,"Charqueada":254,"Chavantes":467,"Clementina":628,"Colina":507,"Colômbia":581,"Conchal":213,"Conchas":250,"Cordeirópolis":223,"Coroados":623,"Coronel Macedo":409,"Corumbataí":265,"Cosmópolis":182,"Cosmorama":644,"Cotia":97,"Cravinhos":372,"Cristais Paulista":474,"Cruzália":615,"Cruzeiro":209,"Cubatão":61,"Cunha":173,"Descalvado":298,"Diadema":61,"Dirce Reis":730,"Divinolândia":275,"Dobrada":408,"Dois Córregos":332,"Dolcinópolis":751,"Dourado":346,"Dracena":763,"Duartina":452,"Dumont":403,"Echaporã":550,"Eldorado":290,"Elias Fausto":169,"Elisiário":512,"Embaúba":504,"Embu das Artes":90,"Embu-Guaçu":93,"Emilianópolis":738,"Engenheiro Coelho":200,"Espírito Santo do Pinhal":204,"Espírito Santo do Turvo":442,"Estiva Gerbi":205,"Estrela d'Oeste":724,"Estrela do Norte":734,"Euclides da Cunha Paulista":853,"Fartura":436,"Fernando Prestes":461,"Fernandópolis":709,"Fernão":468,"Ferraz de Vasconcelos":24,"Flora Rica":734,"Floreal":663,"Flórida Paulista":711,"Florínia":597,"Franca":455,"Francisco Morato":81,"Franco da Rocha":77,"Gabriel Monteiro":642,"Gália":476,"Garça":493,"Gastão Vidigal":657,"Gavião Peixoto":388,"General Salgado":688,"Getulina":551,"Glicério":612,"Guaiçara":548,"Guaimbê":540,"Guaíra":537,"Guapiaçu":558,"Guapiara":320,"Guará":491,"Guaraçaí":753,"Guaraci":565,"Guarani d'Oeste":738,"Guarantã":505,"Guararapes":671,"Guararema":25,"Guaratinguetá":165,"Guareí":262,"Guariba":410,"Guarujá":67,"Guarulhos":47,"Guatapará":378,"Guzolândia":720,"Herculândia":594,"Holambra":169,"Hortolândia":165,"Iacanga":441,"Iacri":639,"Iaras":402,"Ibaté":326,"Ibirá":533,"Ibirarema":520,"Ibitinga":430,"Ibiúna":137,"Icém":604,"Iepê":654,"Igaraçu do Tietê":344,"Igarapava":538,"Igaratá":45,"Iguape":245,"Ilha Comprida":247,"Ilha Solteira":812,"Ilhabela":115,"Indaiatuba":148,"Indiana":694,"Indiaporã":743,"Inúbia Paulista":677,"Ipaussu":456,"Iperó":199,"Ipeúna":254,"Ipiguá":588,"Iporanga":349,"Ipuã":501,"Iracemápolis":221,"Irapuã":533,"Irapuru":735,"Itaberá":389,"Itaí":381,"Itajobi":493,"Itaju":409,"Itanhaém":122,"Itaóca":381,"Itapecerica da Serra":92,"Itapetininga":244,"Itapeva":357,"Itapevi":98,"Itapira":176,"Itapirapuã Paulista":416,"Itápolis":442,"Itaporanga":432,"Itapuí":381,"Itapura":815,"Itaquaquecetuba":22,"Itararé":420,"Itariri":169,"Itatiba":114,"Itatinga":324,"Itirapina":280,"Itirapuã":433,"Itobi":276,"Itu":150,"Itupeva":126,"Ituverava":502,"Jaborandi":500,"Jaboticabal":430,"Jacareí":43,"Jaci":586,"Jacupiranga":290,"Jaguariúna":157,"Jales":741,"Jambeiro":75,"Jandira":94,"Jardinópolis":413,"Jarinu":93,"Jaú":358,"Jeriquara":494,"Joanópolis":86,"João Ramalho":629,"José Bonifácio":581,"Júlio Mesquita":521,"Jumirim":219,"Jundiaí":105,"Junqueirópolis":749,"Juquiá":221,"Juquitiba":129,"Lagoinha":144,"Laranjal Paulista":227,"Lavínia":724,"Lavrinhas":216,"Leme":248,"Lençóis Paulista":368,"Limeira":209,"Lindóia":155,"Lins":539,"Lorena":179,"Lourdes":646,"Louveira":118,"Lucélia":687,"Lucianópolis":465,"Luís Antônio":351,"Luiziânia":606,"Lupércio":503,"Lutécia":578,"Macatuba":362,"Macaubal":633,"Macedônia":717,"Magda":674,"Mairinque":131,"Mairiporã":60,"Manduri":417,"Marabá Paulista":786,"Maracaí":603,"Marapoama":505,"Mariápolis":702,"Marília":529,"Marinópolis":755,"Martinópolis":684,"Matão":397,"Mauá":42,"Mendonça":559,"Meridiano":695,"Mesópolis":777,"Miguelópolis":536,"Mineiros do Tietê":337,"Mira Estrela":728,"Miracatu":198,"Mirandópolis":733,"Mirante do Paranapanema":772,"Mirassol":586,"Mirassolândia":599,"Mococa":313,"Mogi das Cruzes":0,"Mogi Guaçu":192,"Mogi Mirim":185,"Mombuca":199,"Monções":642,"Mongaguá":99,"Monte Alegre do Sul":136,"Monte Alto":443,"Monte Aprazível":610,"Monte Azul Paulista":494,"Monte Castelo":778,"Monte Mor":169,"Monteiro Lobato":93,"Morro Agudo":469,"Morungaba":121,"Motuca":387,"Murutinga do Sul":763,"Nantes":676,"Narandiba":720,"Natividade da Serra":99,"Nazaré Paulista":57,"Neves Paulista":595,"Nhandeara":650,"Nipoã":604,"Nova Aliança":565,"Nova Campina":365,"Nova Canaã Paulista":773,"Nova Castilho":676,"Nova Europa":401,"Nova Granada":594,"Nova Guataporanga":785,"Nova Independência":781,"Nova Luzitânia":659,"Nova Odessa":180,"Novais":510,"Novo Horizonte":496,"Nuporanga":448,"Ocauçu":515,"Óleo":422,"Olímpia":536,"Onda Verde":585,"Oriente":550,"Orindiúva":634,"Orlândia":459,"Osasco":79,"Oscar Bressane":565,"Osvaldo Cruz":665,"Ourinhos":489,"Ouro Verde":783,"Ouroeste":748,"Pacaembu":725,"Palestina":620,"Palmares Paulista":490,"Palmeira d'Oeste":750,"Palmital":539,"Panorama":809,"Paraguaçu Paulista":598,"Paraibuna":71,"Paraíso":495,"Paranapanema":333,"Paranapuã":760,"Parapuã":656,"Pardinho":293,"Pariquera-Açu":278,"Parisi":684,"Patrocínio Paulista":436,"Paulicéia":808,"Paulínia":167,"Paulistânia":443,"Paulo de Faria":655,"Pederneiras":379,"Pedra Bela":110,"Pedranópolis":699,"Pedregulho":497,"Pedreira":145,"Pedrinhas Paulista":613,"Pedro de Toledo":174,"Penápolis":595,"Pereira Barreto":770,"Pereiras":242,"Peruíbe":155,"Piacatu":644,"Piedade":164,"Pilar do Sul":205,"Pindamonhangaba":127,"Pindorama":490,"Pinhalzinho":118,"Piquerobi":766,"Piquete":185,"Piracaia":71,"Piracicaba":222,"Piraju":421,"Pirajuí":483,"Pirangi":477,"Pirapora do Bom Jesus":108,"Pirapozinho":721,"Pirassununga":272,"Piratininga":418,"Pitangueiras":448,"Planalto":609,"Platina":543,"Poá":21,"Poloni":620,"Pompéia":562,"Pongaí":489,"Pontal":433,"Pontalinda":723,"Pontes Gestal":668,"Populina":770,"Porangaba":258,"Porto Feliz":181,"Porto Ferreira":294,"Potim":156,"Potirendaba":551,"Pracinha":688,"Pradópolis":396,"Praia Grande":76,"Pratânia":340,"Presidente Alves":473,"Presidente Bernardes":739,"Presidente Epitácio":820,"Presidente Prudente":713,"Presidente Venceslau":781,"Promissão":561,"Quadra":247,"Quatá":620,"Queiroz":588,"Queluz":233,"Quintana":580,"Rafard":191,"Rancharia":646,"Redenção da Serra":92,"Regente Feijó":698,"Reginópolis":463,"Registro":257,"Restinga":450,"Ribeira":401,"Ribeirão Bonito":335,"Ribeirão Branco":351,"Ribeirão Corrente":475,"Ribeirão do Sul":503,"Ribeirão dos Índios":753,"Ribeirão Grande":297,"Ribeirão Pires":39,"Ribeirão Preto":398,"Rifaina":518,"Rincão":371,"Rinópolis":650,"Rio Claro":241,"Rio das Pedras":210,"Rio Grande da Serra":42,"Riolândia":685,"Riversul":426,"Rosana":913,"Roseira":146,"Rubiácea":678,"Rubinéia":797,"Sabino":535,"Sagres":670,"Sales":535,"Sales Oliveira":449,"Salesópolis":44,"Salmourão":673,"Saltinho":218,"Salto":152,"Salto de Pirapora":183,"Salto Grande":506,"Sandovalina":748,"Santa Adélia":475,"Santa Albertina":781,"Santa Bárbara d'Oeste":195,"Santa Branca":43,"Santa Clara d'Oeste":799,"Santa Cruz da Conceição":258,"Santa Cruz da Esperança":358,"Santa Cruz das Palmeiras":280,"Santa Cruz do Rio Pardo":461,"Santa Ernestina":414,"Santa Fé do Sul":786,"Santa Gertrudes":233,"Santa Isabel":29,"Santa Lúcia":363,"Santa Maria da Serra":293,"Santa Mercedes":797,"Santa Rita d'Oeste":782,"Santa Rita do Passa Quatro":310,"Santa Rosa de Viterbo":330,"Santa Salete":758,"Santana da Ponte Pensa":769,"Santana de Parnaíba":96,"Santo Anastácio":752,"Santo André":52,"Santo Antônio da Alegria":370,"Santo Antônio de Posse":163,"Santo Antônio do Aracanguá":679,"Santo Antônio do Jardim":211,"Santo Antônio do Pinhal":120,"Santo Expedito":726,"Santópolis do Aguapeí":629,"Santos":65,"São Bento do Sapucaí":134,"São Bernardo do Campo":55,"São Caetano do Sul":50,"São Carlos":310,"São Francisco":748,"São João da Boa Vista":235,"São João das Duas Pontes":713,"São João de Iracema":699,"São João do Pau d'Alho":791,"São Joaquim da Barra":474,"São José da Bela Vista":460,"São José do Barreiro":246,"São José do Rio Pardo":290,"São José do Rio Preto":572,"São José dos Campos":62,"São Lourenço da Serra":110,"São Luiz do Paraitinga":122,"São Manuel":333,"São Miguel Arcanjo":242,"São Paulo":59,"São Pedro":266,"São Pedro do Turvo":480,"São Roque":124,"São Sebastião":108,"São Sebastião da Grama":272,"São Simão":343,"São Vicente":68,"Sarapuí":215,"Sarutaiá":432,"Sebastianópolis do Sul":642,"Serra Azul":364,"Serra Negra":146,"Serrana":379,"Sertãozinho":416,"Sete Barras":258,"Severínia":519,"Silveiras":213,"Socorro":140,"Sorocaba":165,"Sud Mennucci":745,"Sumaré":174,"Suzanápolis":772,"Suzano":17,"Tabapuã":524,"Tabatinga":418,"Taboão da Serra":75,"Taciba":690,"Taguaí":421,"Taiaçu":458,"Taiúva":455,"Tambaú":296,"Tanabi":618,"Tapiraí":184,"Tapiratiba":302,"Taquaral":456,"Taquaritinga":430,"Taquarituba":400,"Taquarivaí":333,"Tarabai":728,"Tarumã":587,"Tatuí":219,"Taubaté":110,"Tejupá":418,"Teodoro Sampaio":798,"Terra Roxa":482,"Tietê":209,"Timburi":451,"Torre de Pedra":266,"Torrinha":304,"Trabiju":353,"Tremembé":116,"Três Fronteiras":780,"Tuiuti":120,"Tupã":614,"Tupi Paulista":773,"Turiúba":636,"Turmalina":754,"Ubarana":575,"Ubatuba":145,"Ubirajara":478,"Uchoa":538,"União Paulista":618,"Urânia":753,"Uru":477,"Urupês":527,"Valentim Gentil":680,"Valinhos":132,"Valparaíso":700,"Vargem":95,"Vargem Grande do Sul":258,"Vargem Grande Paulista":110,"Várzea Paulista":94,"Vera Cruz":513,"Vinhedo":126,"Viradouro":469,"Vista Alegre do Alto":465,"Vitória Brasil":741,"Votorantim":164,"Votuporanga":669,"Zacarias":621};
 
 const $=s=>document.querySelector(s);
 const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
@@ -249,11 +284,22 @@ if(so=='edicao'){$('#mes').classList.add('hide');$('#ir-mes').classList.add('hid
 if(validade){const [a,m,d]=validade.split('-');const li=$('#validade');li.textContent=`Valores válidos até ${d}/${m}/${a}.`;li.classList.remove('hide')}
 if(zapNum){const n=zap.length<=11?zap:zap.slice(2);$('#zap-rodape').innerHTML=`WhatsApp <a href="https://wa.me/${zapNum}">${n.length==11?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:n}</a>`}
 
-const minMes=Math.min(...P.map(p=>p.preco*(1-Math.max(...C.map(c=>c.desc)))));
-$('#desde-mes').textContent=`A partir de ${brl(minMes)}/mês`;
 $('#desde-ed').textContent=`A partir de ${brlc(E.base*(1-Math.max(...fs.map(f=>f.desc))/100))} por vídeo`;
 
-let st={plan:'pro',local:'loc',ct:'3',qtd:8};
+let st={plan:'pro',local:'loc',ct:'3',qtd:8,cidade:''};
+
+/* Cidade do cliente: acréscimo de deslocamento na gravação no espaço dele */
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[-'’]/g,' ').replace(/\s+/g,' ').trim();
+const CID=Object.keys(KM).map(n=>({n,k:norm(n)}));
+const acharCidade=s=>{const k=norm(s);return k?(CID.find(c=>c.k===k)||{}).n||'':''};
+const taxa=()=>st.cidade&&KM[st.cidade]!=null?KM[st.cidade]*CONFIG.kmValor:0;
+const extraDe=(p,local)=>local=='est'?p.estudio:taxa();
+const mensalDe=(p,c,local)=>p.preco*(1-c.desc)+extraDe(p,local);
+function topo(){
+ const c6=C.reduce((a,b)=>b.desc>a.desc?b:a);
+ $('#desde-mes').textContent=`A partir de ${brl(Math.min(...P.map(p=>Math.min(mensalDe(p,c6,'loc'),mensalDe(p,c6,'est')))))}/mês`;
+ const b=$('#cidade-btn');b.classList.toggle('hide',!st.cidade||so=='edicao');$('#cidade-nome').textContent=st.cidade;
+}
 
 const icone='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>';
 const vi=()=>para?`Vi a proposta do REC em uma Lapada para ${para}`:'Vi a página do REC em uma Lapada';
@@ -263,18 +309,19 @@ function cta(texto,rotulo){
 }
 
 function segs(){
- $('#seg-plan').innerHTML=P.map(p=>`<button type="button" data-v="${p.id}" aria-pressed="${st.plan==p.id}"><b>${p.nome}</b><small>${p.videos} vídeos</small><small>${brl(p.preco)}/mês</small></button>`).join('');
- $('#seg-local').innerHTML=`<button type="button" data-v="loc" aria-pressed="${st.local=='loc'}">No seu espaço<small>sem adicional</small></button><button type="button" data-v="est" aria-pressed="${st.local=='est'}">Em estúdio<small>+ adicional do plano</small></button>`;
+ const cp=P.find(x=>x.id==st.plan),cc=C.find(x=>x.id==st.ct);
+ $('#seg-plan').innerHTML=P.map(p=>`<button type="button" data-v="${p.id}" aria-pressed="${st.plan==p.id}"><b>${p.nome}</b><small>${p.videos} vídeos</small><small>${brl(mensalDe(p,cc,st.local))}/mês</small></button>`).join('');
+ $('#seg-local').innerHTML=`<button type="button" data-v="loc" aria-pressed="${st.local=='loc'}">No seu espaço<small>${brl(mensalDe(cp,cc,'loc'))}/mês</small></button><button type="button" data-v="est" aria-pressed="${st.local=='est'}">Em estúdio<small>${brl(mensalDe(cp,cc,'est'))}/mês</small></button>`;
  $('#seg-ct').innerHTML=C.map(c=>`<button type="button" data-v="${c.id}" aria-pressed="${st.ct==c.id}">${c.nome}<small>${c.desc?'-'+Math.round(c.desc*100)+'%'+(c.bonus?' + bônus':''):'preço cheio'}</small></button>`).join('');
- $('#atalhos').innerHTML=[4,8,12,20].map(n=>`<button type="button" class="chip" data-q="${n}" aria-pressed="${st.qtd==n}">${n} vídeos</button>`).join('');
 }
 
 function resMes(){
+ segs();topo();
  const p=P.find(x=>x.id==st.plan),c=C.find(x=>x.id==st.ct);
- const est=st.local=='est'?p.estudio:0;
+ const est=extraDe(p,st.local);
  const plano=p.preco*(1-c.desc),mensal=plano+est,vids=p.videos+c.bonus;
  const cheio=p.preco+est;
- const onde=st.local=='est'?'em estúdio':'no meu espaço';
+ const onde=st.local=='est'?`em estúdio${st.cidade?` (sou de ${st.cidade})`:''}`:`no meu espaço${st.cidade?`, em ${st.cidade}`:''}`;
  const texto=`Oi, Bob! ${vi()} e quero o plano ${p.nome} (${vids} vídeos por mês${c.bonus?', com 1 bônus':''}), gravando ${onde}, contrato ${c.meses==1?'mensal':`de ${c.meses} meses`}: ${brl(mensal)}/mês. Podemos conversar?`;
  $('#res-mes').innerHTML=`<div class="rh"><h3>Plano ${p.nome} · ${st.local=='est'?'Em estúdio':'No seu espaço'}</h3><span>Contrato ${c.meses==1?'mensal':`de ${c.meses} meses`}</span></div>
  <div class="price">${brl(mensal)}<small>/mês</small></div>
@@ -286,7 +333,7 @@ function resMes(){
   <div><b>${brl(mensal/vids)}</b><span>por vídeo</span></div>
   ${c.meses>1?`<div><b>${brl(mensal*c.meses)}</b><span>total em ${c.meses} meses</span></div>`:''}
  </div>
- <ul class="incl">${p.inc.map(x=>`<li>${x}</li>`).join('')}${est?`<li>Estúdio: + ${brl(est)}/mês, já somado</li>`:''}</ul>
+ <ul class="incl">${p.inc.map(x=>`<li>${x}</li>`).join('')}${st.local=='est'?`<li>Estúdio: + ${brl(est)}/mês, já somado</li>`:''}</ul>
  ${cta(texto,`Quero o plano ${p.nome}`)}`;
 }
 
@@ -314,6 +361,10 @@ function resEd(){
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.act=='cidade'){abrir();return}
+ if(t.dataset.act=='fechar'){fechar();return}
+ if(t.dataset.cid!=null){escolher(t.dataset.cid);return}
+ if(t.dataset.act=='confirmar'){confirmar();return}
  const seg=t.closest('.seg');
  if(seg){st[seg.dataset.k]=t.dataset.v;seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b==t));resMes();return}
  if(t.dataset.act=='menos'||t.dataset.act=='mais'){st.qtd=Math.min(E.max,Math.max(1,(Math.round(st.qtd)||1)+(t.dataset.act=='mais'?1:-1)));$('#qtd').value=st.qtd;resEd();return}
@@ -326,7 +377,58 @@ document.addEventListener('input',e=>{
 });
 $('#qtd').addEventListener('blur',()=>{$('#qtd').value=st.qtd});
 
-segs();resMes();resEd();
+/* Card da cidade */
+const veu=$('#veu'),mi=$('#m-cidade'),msug=$('#m-sug'),mok=$('#m-ok');
+let lista=[],ativo=-1,sel='',antesFoco=null;
+function sugerir(){
+ const k=norm(mi.value);sel=acharCidade(mi.value);
+ lista=k?[...CID.filter(c=>c.k.startsWith(k)),...CID.filter(c=>!c.k.startsWith(k)&&c.k.includes(k))].slice(0,8).map(c=>c.n):[];
+ if(lista.length==1&&lista[0]==sel)lista=[];
+ ativo=lista.length?0:-1;pintar();mok.disabled=!sel;
+}
+function pintar(){
+ msug.innerHTML=lista.map((n,i)=>`<li><button type="button" role="option" data-cid="${esc(n)}" aria-selected="${i==ativo}">${esc(n)}</button></li>`).join('');
+ mi.setAttribute('aria-expanded',lista.length>0);
+}
+function escolher(n){mi.value=n;sel=n;lista=[];pintar();mok.disabled=false;mok.focus()}
+function confirmar(){
+ if(!sel)return;
+ st.cidade=sel;try{localStorage.setItem('rec-cidade',sel)}catch(e){}
+ fechar(true);resMes();
+}
+function abrir(){
+ antesFoco=document.activeElement;
+ mi.value=st.cidade;sel=st.cidade;lista=[];pintar();mok.disabled=!sel;
+ $('#m-x').classList.toggle('hide',!st.cidade);
+ veu.hidden=false;document.body.classList.add('modal-on');
+ setTimeout(()=>{mi.focus();mi.select()},30);
+}
+function fechar(ok){
+ if(!ok&&!st.cidade)return;
+ veu.hidden=true;document.body.classList.remove('modal-on');
+ if(antesFoco&&antesFoco.focus)antesFoco.focus();
+}
+mi.addEventListener('input',sugerir);
+mi.addEventListener('keydown',e=>{
+ if(e.key=='ArrowDown'&&lista.length){ativo=(ativo+1)%lista.length;pintar();e.preventDefault()}
+ else if(e.key=='ArrowUp'&&lista.length){ativo=(ativo-1+lista.length)%lista.length;pintar();e.preventDefault()}
+ else if(e.key=='Enter'){e.preventDefault();if(ativo>=0&&lista[ativo]){escolher(lista[ativo]);confirmar()}else confirmar()}
+});
+veu.addEventListener('keydown',e=>{
+ if(e.key=='Escape')fechar();
+ if(e.key=='Tab'){const f=[...veu.querySelectorAll('input,button:not(.hide):not(:disabled)')];const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement==a){z.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement==z){a.focus();e.preventDefault()}}
+});
+veu.addEventListener('click',e=>{if(e.target===veu)fechar()});
+
+/* Cidade: ?cidade= no link, senão a última escolhida neste aparelho */
+let cid0=acharCidade(q.get('cidade'));
+if(!cid0)try{cid0=acharCidade(localStorage.getItem('rec-cidade'))}catch(e){}
+st.cidade=cid0||'';
+
+$('#atalhos').innerHTML=[4,8,12,20].map(n=>`<button type="button" class="chip" data-q="${n}" aria-pressed="${st.qtd==n}">${n} vídeos</button>`).join('');
+resMes();resEd();
+if(!st.cidade&&so!='edicao')abrir();
 }
 </script>
 </body>
